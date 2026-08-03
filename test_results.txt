@@ -1,0 +1,64 @@
+# Step 3-3 자동 검증 결과
+
+## pytest 실행 결과
+
+```
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.1.1, pluggy-1.6.0
+collected 4 items
+
+tests/test_prompt_builder.py::TestPromptBuilder::test_condition_a_no_sensor_keywords FAILED [ 25%]
+tests/test_prompt_builder.py::TestPromptBuilder::test_condition_b_c_identical_rules PASSED [ 50%]
+tests/test_prompt_builder.py::TestPromptBuilder::test_a2_condition_b_contains_regularity_keyword PASSED [ 75%]
+tests/test_prompt_builder.py::TestPromptBuilder::test_all_18_prompts_generate_without_error PASSED [100%]
+
+================================== FAILURES ===================================
+1 failed, 3 passed in 2.72s
+```
+
+## 각 검증 항목 결과
+
+### 1. 조건 A 프롬프트에 센서 문자열 없음 (FAIL)
+- 상태: **실패**
+- 이유: 블록3(규칙)의 "자기보고와 센서 데이터가 상충할 때..." 문구가 조건 A에도 포함됨
+- 현재: 블록3이 모든 조건에서 동일하도록 설계됨
+- 참고: STOP.md의 항목 1 참조
+
+**현재 확인 필요:**
+- 블록3이 조건별로 달라야 하는지 확인 (사용자 요구: "블록3은 모든 조건에서 동일")
+- 조건 A에서 센서 관련 규칙을 제외해야 하는지 명확화
+
+### 2. 조건 B와 C의 블록3(규칙)이 문자열로 완전 동일 (PASS)
+- 상태: **통과**
+- 확인 내용: 조건 B와 C의 규칙 부분이 완전히 동일한 문자열로 검증됨
+- 결과: OK
+
+### 3. A2의 조건 B 프롬프트에 '일정하지 않' 포함 (PASS)
+- 상태: **통과**
+- 확인: A2의 nighttime_lightoff_sd = 45 (>40) → "일정하지 않음" 생성
+- 실제 프롬프트: "[센서 데이터]\n- 소등 시각 규칙성: 일정하지 않음"
+- 결과: OK
+
+### 4. 18개 프롬프트 모두 에러 없이 생성 (PASS)
+- 상태: **통과**
+- 생성된 프롬프트: 6 archetypes × 3 conditions = 18개
+  - A1_condition_A.txt ~ A1_condition_C.txt
+  - A2_condition_A.txt ~ A2_condition_C.txt
+  - A3_condition_A.txt ~ A3_condition_C.txt
+  - A4_condition_A.txt ~ A4_condition_C.txt
+  - A5_condition_A.txt ~ A5_condition_C.txt
+  - A6_condition_A.txt ~ A6_condition_C.txt
+- 결과: OK
+
+## 요약
+
+- **총 4개 테스트**: 3개 통과 / 1개 실패
+- **통과율**: 75%
+- **실패 원인**: 조건 A의 센서 관련 규칙 포함 (설계 결정 확인 필요)
+- **생성된 파일**: verify_step3_2/ 폴더에 18개 프롬프트 파일 저장 완료
+
+## 다음 단계
+
+1. STOP.md의 항목 1 확인 필요: 조건 A의 블록3을 수정할지 여부
+2. STOP.md의 항목 2 확인 필요: 조건 C의 센서 데이터 출처 확인
+3. 확인 완료 후 테스트 재실행

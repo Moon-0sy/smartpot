@@ -1,0 +1,70 @@
+=== Step 3-1: verbalize.py 검증 결과 ===
+
+## 1. verbalize_scale 함수 테스트
+
+garden_level 척도:
+  - value=1: "식물을 처음 키워봄"
+  - value=2: "식물을 처음 키워봄과 몇 종류 키워본 경험 있음의 중간"
+  - value=3: "몇 종류 키워본 경험 있음"
+  - value=4: "몇 종류 키워본 경험 있음과 다양한 식물을 오래 키워옴의 중간"
+  - value=5: "다양한 식물을 오래 키워옴"
+
+conscientiousness 척도:
+  - value=1: "계획적으로 하는 편이 아님"
+  - value=3: "보통"
+  - value=5: "계획을 세워 꾸준히 실천함"
+
+self_efficacy 척도:
+  - value=2: "식물 관리에 자신이 없음과 보통의 중간"
+  - value=4: "보통과 어떤 식물도 잘 키울 자신이 있음의 중간"
+
+plant_knowledge 척도:
+  - value=1: "관련 지식이 거의 없음"
+  - value=5: "필요한 정보를 잘 찾고 알고 있음"
+
+neuroticism_R 척도:
+  - value=3: "보통"
+
+nature_relatedness 척도:
+  - value=5: "자연과 깊이 연결되어 있다고 느낌"
+
+plant_attitudes 척도:
+  - value=1: "식물에 큰 관심 없음"
+
+
+## 2. verbalize_mortality 함수 테스트
+
+  - "none": "고사한 식물이 거의 없음"
+  - "low": "가끔 고사 경험 있음"
+  - "mid": "중간 정도의 고사 이력"
+  - "high": "자주 식물이 고사됨"
+  - "nah": "고사 이력을 파악하지 못함"
+
+
+## 3. verbalize_sensor_regularity 함수 테스트
+
+  - SD=10 (<=20): "매일 비슷한 시각에 소등"
+  - SD=20 (<=20): "매일 비슷한 시각에 소등"
+  - SD=30 (20<SD<=40): "다소 변동 있음"
+  - SD=40 (20<SD<=40): "다소 변동 있음"
+  - SD=50 (>40): "일정하지 않음"
+  - SD=60 (>40): "일정하지 않음"
+
+
+## 4. 에러 처리 테스트
+
+  ✓ KeyError: 정의되지 않은 변수명 입력 시 KeyError 발생
+    예: verbalize_scale("undefined_variable", 3)
+    → KeyError("Variable 'undefined_variable' not defined in SCALE_DEFINITIONS")
+
+  ✓ ValueError: 범위 밖의 값 입력 시 ValueError 발생
+    예: verbalize_scale("garden_level", 6)
+    → ValueError("Value must be 1-5, got 6")
+
+
+## 5. 검증 결과
+
+✓ 모든 함수가 정상 작동
+✓ 보간(interpolation) 로직 정상 작동 (value=2, 4)
+✓ 에러 처리 정상 작동
+✓ 한글 자연어 출력 정상 작동
