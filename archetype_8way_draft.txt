@@ -1,0 +1,58 @@
+8-way archetype draft
+====================================================================================================
+
+A1: age=55, gender=여성, housing=단독주택, occupation=day_present
+  garden_level=5, mgmt_hours=5, knowledge=5
+  conscientiousness=5, openness=4, agreeableness=4, neuroticism_R=5
+  nature_relatedness=5, self_efficacy=5, plant_attitudes=4
+  mortality_rate=none, income_education=4, motivation_type=치유,미적
+  regularity_tau_mu=0.9
+
+A2: age=24, gender=여성, housing=아파트, occupation=commuter
+  garden_level=1, mgmt_hours=4, knowledge=4
+  conscientiousness=4, openness=2, agreeableness=3, neuroticism_R=2
+  nature_relatedness=1, self_efficacy=4, plant_attitudes=3
+  mortality_rate=nah, income_education=1, motivation_type=즐거움
+  regularity_tau_mu=0.5
+
+A3: age=23, gender=남성, housing=고시원, occupation=commuter
+  garden_level=1, mgmt_hours=1, knowledge=1
+  conscientiousness=1, openness=2, agreeableness=2, neuroticism_R=1
+  nature_relatedness=1, self_efficacy=1, plant_attitudes=1
+  mortality_rate=high, income_education=1, motivation_type=즐거움
+  regularity_tau_mu=0.4
+
+A4: age=34, gender=여성, housing=아파트, occupation=flexible
+  garden_level=3, mgmt_hours=3, knowledge=3
+  conscientiousness=3, openness=3, agreeableness=3, neuroticism_R=3
+  nature_relatedness=3, self_efficacy=3, plant_attitudes=3
+  mortality_rate=mid, income_education=2, motivation_type=즐거움,미적
+  regularity_tau_mu=0.35
+
+A5: age=43, gender=여성, housing=아파트, occupation=day_present
+  garden_level=4, mgmt_hours=4, knowledge=4
+  conscientiousness=4, openness=4, agreeableness=4, neuroticism_R=4
+  nature_relatedness=4, self_efficacy=4, plant_attitudes=4
+  mortality_rate=low, income_education=3, motivation_type=성취,치유
+  regularity_tau_mu=0.75
+
+A6: age=52, gender=남성, housing=단독주택, occupation=day_present
+  garden_level=4, mgmt_hours=4, knowledge=4
+  conscientiousness=4, openness=4, agreeableness=4, neuroticism_R=4
+  nature_relatedness=4, self_efficacy=4, plant_attitudes=4
+  mortality_rate=low, income_education=4, motivation_type=치유,미적
+  regularity_tau_mu=0.65
+
+A7: age=34, gender=남성, housing=아파트, occupation=flexible
+  garden_level=2, mgmt_hours=2, knowledge=2
+  conscientiousness=2, openness=3, agreeableness=3, neuroticism_R=2
+  nature_relatedness=2, self_efficacy=2, plant_attitudes=2
+  mortality_rate=mid, income_education=2, motivation_type=즐거움,미적
+  regularity_tau_mu=0.45
+
+A8: age=43, gender=남성, housing=아파트, occupation=commuter
+  garden_level=3, mgmt_hours=3, knowledge=3
+  conscientiousness=3, openness=3, agreeableness=3, neuroticism_R=3
+  nature_relatedness=3, self_efficacy=3, plant_attitudes=3
+  mortality_rate=low, income_education=3, motivation_type=성취,치유
+  regularity_tau_mu=0.55

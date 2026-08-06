@@ -1,0 +1,7 @@
+archetype_id,archetype_name,garden_level,management_hours,plant_knowledge,mortality_rate,development_journey,conscientiousness,openness,agreeableness,neuroticism,nature_relatedness,self_efficacy,plant_attitudes,subjective_norm,motivation_type,mindfulness,age,gender,housing_and_light,garden_or_balcony,income_education,conflict_type,notes
+A1,50대 여성 - 식물 전문가,5,5,5,none,75%,5,4,4,3,1,5,4,4,"치유,미적",1,55,여성,단독주택,Yes,4,,
+A2,20대 여성 - 초보자,1,2,2,nah,0%,1,2,3,3,4,2,1,2,즐거움,4,24,여성,고시원,No,1,self-report vs sensor,
+A3,20대 남성 - 초보자,1,1,1,nah,0%,1,2,2,2,4,1,1,1,즐거움,4,23,남성,고시원,No,1,,
+A4,30대 여성 - 취미 애호가,3,3,3,high,25%,3,3,3,3,3,3,3,3,"즐거움,미적",3,34,여성,빌라,Yes,2,,
+A5,40대 여성 - 열심 관리자,4,4,4,mid,50%,4,4,4,3,2,4,4,4,"성취,치유",2,43,여성,단독주택,Yes,3,,
+A6,50대 남성 - 식물 애호가,4,4,4,none,75%,4,4,4,3,1,4,4,4,"치유,미적",1,52,남성,단독주택,Yes,4,,
