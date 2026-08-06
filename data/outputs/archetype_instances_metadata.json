@@ -1,0 +1,56 @@
+{
+  "generated_at_utc": "2026-08-06T17:12:07.074332+00:00",
+  "script": "build_archetype_config.py",
+  "python_version": "3.13.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git_commit": "DIRTY:68110759fe83d2c5da5eeaa0756101c9410173bc",
+  "random_seed": 20260805,
+  "n_instances_requested": 1000,
+  "n_instances_generated": 1000,
+  "archetypes_file": {
+    "path": "data\\archetypes_v3.xlsx",
+    "sha256": "6793b72cf4e0bd75d4c7be275aa0d98acd01fb9bb8f62c1ab5f3cd1e7e8a1560"
+  },
+  "config_file": {
+    "path": "C:\\flw_pot\\src\\config.py",
+    "sha256": "f62e104ff4a8dcf18e87fad396b4b1845e768c70a6ce500c8ecc81e906a95529"
+  },
+  "config_values": {
+    "AGE_CLIP": [
+      20,
+      60
+    ],
+    "AGE_SIGMA": 4.0,
+    "CATEGORICAL_STAY_PROB": 0.7,
+    "CONFLICT_BIAS": {
+      "self-report vs sensor": 0.3
+    },
+    "CONFLICT_SELF_REPORT_SIGMA": 0.3,
+    "NEUROTICISM_SIGMA": 0.6,
+    "N_ARCHETYPES": 8,
+    "N_CONDITIONS": 3,
+    "N_INSTANCES_TOTAL": 1000,
+    "N_REPEATS": 10,
+    "ORDINAL_1_4_CLIP": [
+      1,
+      4
+    ],
+    "ORDINAL_1_4_SIGMA": 0.4,
+    "ORDINAL_1_5_CLIP": [
+      1,
+      5
+    ],
+    "ORDINAL_1_5_SIGMA": 0.4,
+    "RANDOM_SEED": 20260805,
+    "SELF_REPORT_SIGMA": 0.2,
+    "TAU_CLIP": [
+      0.0,
+      1.0
+    ],
+    "TAU_SIGMA": 0.1
+  },
+  "output_file": {
+    "path": "data\\outputs\\archetype_instances.csv",
+    "sha256": "fd6efe87ba8f1e25a9529ba5eaa324a5fd8fafe8ab280429e398b552d6cc5593"
+  }
+}
