@@ -12,7 +12,7 @@ A2: age=24, gender=여성, housing=아파트, occupation=commuter
   garden_level=1, mgmt_hours=4, knowledge=4
   conscientiousness=4, openness=2, agreeableness=3, neuroticism_R=2
   nature_relatedness=1, self_efficacy=4, plant_attitudes=3
-  mortality_rate=nah, income_education=1, motivation_type=즐거움
+  mortality_rate=unknown, income_education=1, motivation_type=즐거움
   regularity_tau_mu=0.5
 
 A3: age=23, gender=남성, housing=고시원, occupation=commuter

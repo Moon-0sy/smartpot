@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-08-06T17:12:07.074332+00:00",
+  "generated_at_utc": "2026-08-06T17:28:44.330036+00:00",
   "script": "build_archetype_config.py",
   "python_version": "3.13.2",
   "platform": "Windows-11-10.0.26200-SP0",
-  "git_commit": "DIRTY:68110759fe83d2c5da5eeaa0756101c9410173bc",
+  "git_commit": "DIRTY:d4b4c84c77a78c2378716a92217c6ba4e52e1f56",
   "random_seed": 20260805,
   "n_instances_requested": 1000,
   "n_instances_generated": 1000,
   "archetypes_file": {
     "path": "data\\archetypes_v3.xlsx",
-    "sha256": "6793b72cf4e0bd75d4c7be275aa0d98acd01fb9bb8f62c1ab5f3cd1e7e8a1560"
+    "sha256": "c16c6ebbc06442e5438769caf6d5e73fde1d44b66baac8e9095856989168e8e7"
   },
   "config_file": {
     "path": "C:\\flw_pot\\src\\config.py",
@@ -51,6 +51,6 @@
   },
   "output_file": {
     "path": "data\\outputs\\archetype_instances.csv",
-    "sha256": "fd6efe87ba8f1e25a9529ba5eaa324a5fd8fafe8ab280429e398b552d6cc5593"
+    "sha256": "53df2a6716300e41ae47b5af1110e0294b817fbe13e7ee1043b8bb92b2fbd81a"
   }
 }
