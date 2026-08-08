@@ -12,9 +12,17 @@ categorical pool. It is drawn from an age-conditioned distribution grounded
 in 국토교통부 「2024년도 주거실태조사」(2025.11.16 발표). See
 AGE_HOUSING_DISTRIBUTION below for which cells are direct survey figures
 and which are researcher assumptions (proportional allocation of an
-unreported residual share). With config.AGE_CLIP = (20, 60) (사용자 확정,
-2026-08-06), the 고령 (65+) band below is never exercised by the current
-run — it is kept for documentation completeness / in case AGE_CLIP changes.
+unreported residual share). With config.AGE_CLIP = (20, 59) (사용자 확정,
+2026-08-07, 20대-50대만 포함), the 고령 (65+) band below is never exercised
+by the current run — it is kept for documentation completeness / in case
+AGE_CLIP changes.
+
+self_report_regularity conflict cases ("self-report vs sensor") are decided
+per-instance at config.CONFLICT_PROBABILITY=0.20, uniformly across all 8
+archetypes (사용자 확정, 2026-08-07). Previously this was archetype-level
+(only A2 = 20대 여성 commuter, 100% conflict), which confounded the conflict
+pattern with that one archetype's demographic identity. See config.py for
+the probability's source/rationale.
 
 KNOWN LIMITATION (사용자 확인, 2026-08-06, 문서화만 하고 코드는 변경하지 않기로
 결정): VARYING_CATEGORICAL_VARS (occupation_type/mortality_rate/motivation_type)
@@ -191,7 +199,7 @@ def sample_instance(
     instance = {
         "instance_id": f"{archetype['archetype_id']}_{instance_index:04d}",
         "archetype_id": archetype["archetype_id"],
-        "conflict_type": archetype.get("conflict_type"),
+        "conflict_type": None,  # set below once is_conflict is decided
     }
 
     for var in ORDINAL_1_5_VARS:
@@ -224,15 +232,15 @@ def sample_instance(
     )
     instance["regularity_tau"] = round(tau, 4)
 
-    # self_report_regularity is a noisy measurement of tau: conflict
-    # archetypes get a per-conflict-type bias plus wider noise; non-conflict
-    # archetypes get only measurement noise around tau.
-    conflict_type = archetype.get("conflict_type")
-    if conflict_type:
-        # CONFIRM 필요 (기록, 2026-08-06): conflict_type이 CONFLICT_BIAS에 없으면
-        # 지금은 조용히 bias=0.0으로 처리됨(=noise만 있고 편향 없음). 새 conflict_type
-        # 추가 시 이 기본값이 의도인지, 아니면 raise/경고로 바꿀지 확인 필요.
-        bias = config.CONFLICT_BIAS.get(conflict_type, 0.0)
+    # self_report_regularity is a noisy measurement of tau. Whether THIS
+    # instance is a "self-report vs sensor" conflict case is decided
+    # per-instance at config.CONFLICT_PROBABILITY, uniformly across all
+    # archetypes (see config.py for rationale/source) — not tied to any
+    # one archetype's demographic identity.
+    is_conflict = random.random() < config.CONFLICT_PROBABILITY
+    if is_conflict:
+        instance["conflict_type"] = config.CONFLICT_LABEL
+        bias = config.CONFLICT_BIAS[config.CONFLICT_LABEL]
         sr = random.gauss(tau + bias, config.CONFLICT_SELF_REPORT_SIGMA)
     else:
         sr = random.gauss(tau, config.SELF_REPORT_SIGMA)

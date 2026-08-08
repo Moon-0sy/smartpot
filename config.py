@@ -27,14 +27,36 @@ TAU_SIGMA = 0.10
 TAU_CLIP = (0.0, 1.0)
 
 # self_report_regularity is a noisy *measurement* of tau, not a deterministic
-# transform of it. Conflict archetypes additionally get a per-conflict-type
-# bias (mean shift) on top of tau before the noise is applied; non-conflict
-# archetypes get only measurement noise around tau. (사용자 확정, 2026-08-06)
+# transform of it. Each instance independently has a CONFLICT_PROBABILITY
+# chance of being a "self-report vs sensor" conflict case, applied uniformly
+# across all 8 archetypes (사용자 확정, 2026-08-07) — previously this was
+# archetype-level (A2 = 20대 여성 commuter only, 100%), which confounded the
+# conflict pattern with that one archetype's age/gender/lifestyle. Applying
+# the same probability to every archetype removes that confound without
+# requiring any (unsupported) claim that the rate differs by demographic.
+#
+# CONFLICT_PROBABILITY=0.20: no direct evidence exists for plant-care
+# self-report accuracy specifically (no literature found on this domain).
+# Grounded by analogy on physical-activity self-report vs accelerometer
+# research, where self-report/objective discordance is common and often
+# much larger than 20% (e.g. ~75% self-reported meeting PA guidelines vs
+# ~19% by accelerometer; self-report positive predictive value as low as
+# 15.4% in one study). 20% was chosen as a deliberately conservative
+# (lower) rate relative to that analogous literature, since plant-care
+# regularity is a different, likely lower-stakes behavior with less
+# social-desirability pressure than physical activity self-report.
+# Source: Cadmus-Bertram et al., "Individual Characteristics Associated
+# with Mismatches between Self-Reported and Accelerometer-Measured
+# Physical Activity" (PMC4053373,
+# https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4053373/); see also
+# PubMed 27514368 (mPED trial). (사용자 확정, 2026-08-07)
+CONFLICT_LABEL = "self-report vs sensor"
+CONFLICT_PROBABILITY = 0.20
 CONFLICT_BIAS = {
-    "self-report vs sensor": 0.30,  # self-report inflated relative to sensor tau
+    CONFLICT_LABEL: 0.30,  # self-report inflated relative to sensor tau
 }
-CONFLICT_SELF_REPORT_SIGMA = 0.3  # noise sd for conflict archetypes
-SELF_REPORT_SIGMA = 0.2  # noise sd for non-conflict archetypes
+CONFLICT_SELF_REPORT_SIGMA = 0.3  # noise sd for conflict instances
+SELF_REPORT_SIGMA = 0.2  # noise sd for non-conflict instances
 
 # Probability an instance keeps its archetype's categorical value for
 # occupation_type/mortality_rate/motivation_type; otherwise a value is drawn

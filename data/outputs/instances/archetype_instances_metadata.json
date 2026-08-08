@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-08-08T14:23:52.039953+00:00",
+  "generated_at_utc": "2026-08-08T14:34:48.509129+00:00",
   "script": "build_archetype_config.py",
   "python_version": "3.13.2",
   "platform": "Windows-11-10.0.26200-SP0",
-  "git_commit": "DIRTY:8d10db8be7c5e4e238e6d431ec4ea3559127cbb5",
+  "git_commit": "DIRTY:49f0f4356a64cd125a9d226367451f5309e1c79f",
   "random_seed": 20260805,
   "n_instances_requested": 1000,
   "n_instances_generated": 1000,
@@ -13,7 +13,7 @@
   },
   "config_file": {
     "path": "C:\\flw_pot\\src\\config.py",
-    "sha256": "b647e82f10b279ff3556661ae646e64c82b877cc2448cb13be07c24e105a27e4"
+    "sha256": "49e79ba9845db5c7c667b75ebde9befb016fe033a89511af628975184796d4d4"
   },
   "config_values": {
     "AGE_CLIP": [
@@ -25,6 +25,8 @@
     "CONFLICT_BIAS": {
       "self-report vs sensor": 0.3
     },
+    "CONFLICT_LABEL": "self-report vs sensor",
+    "CONFLICT_PROBABILITY": 0.2,
     "CONFLICT_SELF_REPORT_SIGMA": 0.3,
     "NEUROTICISM_SIGMA": 0.6,
     "N_ARCHETYPES": 8,
@@ -51,6 +53,6 @@
   },
   "output_file": {
     "path": "data\\outputs\\instances\\archetype_instances.csv",
-    "sha256": "b7c344504bcac24808c4b8c42e40fd63cab782f14904e6ad21d68030432b6101"
+    "sha256": "c628d478b642e7c75dc8c93939c91d9f0c8eaa7ccf6eb106f71ca4eeb11798f7"
   }
 }
