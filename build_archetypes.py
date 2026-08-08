@@ -1,9 +1,13 @@
 """
 Load and process archetypes with conditions (A/B/C).
 
-- Condition A: Include environmental sensor data
-- Condition B: Exclude environmental sensor data
-- Condition C: Replace environmental data with another person's data
+- Condition A: Self-report only (exclude environmental sensor data) — control
+- Condition B: Self-report + environmental sensor data — treatment
+- Condition C: Self-report + environmental data from another person — placebo
+
+(A/B convention confirmed 2026-08-06 to match prompts/persona_prompt_template.py,
+which was the pre-existing/frozen definition. This module's A/B previously had
+the opposite meaning and has been corrected to match.)
 """
 
 from pathlib import Path
@@ -176,9 +180,9 @@ def apply_condition(
     Apply condition (A/B/C) to archetype data regarding environmental sensor data.
 
     Conditions:
-    - A: Include environmental sensor data
-    - B: Exclude environmental sensor data
-    - C: Replace with same-gender, different-lifestyle archetype's sensor data
+    - A: Self-report only (exclude environmental sensor data) — control
+    - B: Self-report + environmental sensor data — treatment
+    - C: Replace with same-gender, different-lifestyle archetype's sensor data — placebo
 
     Args:
         archetype_data: Archetype data from get_archetype()
@@ -200,12 +204,12 @@ def apply_condition(
     }
 
     if condition == 'A':
-        # Condition A: Include environmental sensor data
-        result['include_sensor_data'] = True
+        # Condition A: Self-report only, no environmental sensor data
+        result['include_sensor_data'] = False
 
     elif condition == 'B':
-        # Condition B: Exclude environmental sensor data
-        result['include_sensor_data'] = False
+        # Condition B: Self-report + real environmental sensor data
+        result['include_sensor_data'] = True
 
     elif condition == 'C':
         # Condition C: Replace with same-gender, different-lifestyle data
@@ -236,9 +240,9 @@ if __name__ == "__main__":
         print(f"  Conflict: {conditioned['conflict_type']}")
 
         if condition == 'A':
-            print(f"  Sensor data: INCLUDED")
+            print(f"  Sensor data: EXCLUDED (control)")
         elif condition == 'B':
-            print(f"  Sensor data: EXCLUDED")
+            print(f"  Sensor data: INCLUDED (treatment)")
         elif condition == 'C':
             print(f"  Sensor data: FROM {conditioned.get('sensor_source_archetype')}")
 

@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-08-06T17:28:44.330036+00:00",
+  "generated_at_utc": "2026-08-08T14:23:52.039953+00:00",
   "script": "build_archetype_config.py",
   "python_version": "3.13.2",
   "platform": "Windows-11-10.0.26200-SP0",
-  "git_commit": "DIRTY:d4b4c84c77a78c2378716a92217c6ba4e52e1f56",
+  "git_commit": "DIRTY:8d10db8be7c5e4e238e6d431ec4ea3559127cbb5",
   "random_seed": 20260805,
   "n_instances_requested": 1000,
   "n_instances_generated": 1000,
@@ -13,12 +13,12 @@
   },
   "config_file": {
     "path": "C:\\flw_pot\\src\\config.py",
-    "sha256": "f62e104ff4a8dcf18e87fad396b4b1845e768c70a6ce500c8ecc81e906a95529"
+    "sha256": "b647e82f10b279ff3556661ae646e64c82b877cc2448cb13be07c24e105a27e4"
   },
   "config_values": {
     "AGE_CLIP": [
       20,
-      60
+      59
     ],
     "AGE_SIGMA": 4.0,
     "CATEGORICAL_STAY_PROB": 0.7,
@@ -50,7 +50,7 @@
     "TAU_SIGMA": 0.1
   },
   "output_file": {
-    "path": "data\\outputs\\archetype_instances.csv",
-    "sha256": "53df2a6716300e41ae47b5af1110e0294b817fbe13e7ee1043b8bb92b2fbd81a"
+    "path": "data\\outputs\\instances\\archetype_instances.csv",
+    "sha256": "b7c344504bcac24808c4b8c42e40fd63cab782f14904e6ad21d68030432b6101"
   }
 }

@@ -20,7 +20,7 @@ ORDINAL_1_4_CLIP = (1, 4)
 
 # Continuous variables
 AGE_SIGMA = 4.0
-AGE_CLIP = (20, 60)  # study population: 20s-50s only (사용자 확정, 2026-08-06)
+AGE_CLIP = (20, 59)  # study population: 20s-50s only, 60 excluded (사용자 확정, 2026-08-07)
 
 # Latent regularity variable (core dependent variable for sensor-based inference test)
 TAU_SIGMA = 0.10

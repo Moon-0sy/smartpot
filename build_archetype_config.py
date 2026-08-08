@@ -52,6 +52,7 @@ ORDINAL_1_4_VARS = ["income_education"]
 
 # gender is the only categorical variable that never varies across instances
 FIXED_VARS = ["gender"]
+GENDER_CODE = {"여성": "f", "남성": "m"}  # 사용자 확정, 2026-08-07: gender column uses f/m
 
 # These vary per instance: with CATEGORICAL_STAY_PROB, keep the archetype's
 # value; otherwise draw uniformly from all distinct values seen in the data.
@@ -190,7 +191,6 @@ def sample_instance(
     instance = {
         "instance_id": f"{archetype['archetype_id']}_{instance_index:04d}",
         "archetype_id": archetype["archetype_id"],
-        "archetype_name": archetype["archetype_name"],
         "conflict_type": archetype.get("conflict_type"),
     }
 
@@ -239,7 +239,10 @@ def sample_instance(
     instance["self_report_regularity"] = round(max(0.0, min(1.0, sr)), 1)
 
     for var in FIXED_VARS:
-        instance[var] = archetype[var]
+        value = archetype[var]
+        if var == "gender":
+            value = GENDER_CODE.get(value, value)
+        instance[var] = value
 
     for var in VARYING_CATEGORICAL_VARS:
         instance[var] = sample_categorical(archetype[var], value_pools[var])
@@ -361,6 +364,23 @@ def write_metadata(metadata: Dict[str, Any], out_path: Path) -> Path:
     return meta_path
 
 
+def select_repeat_instances(
+    instances: List[Dict[str, Any]], n_per_archetype: int
+) -> List[Dict[str, Any]]:
+    """Randomly select n_per_archetype instances per archetype (사용자 확정,
+    2026-08-07: config.N_REPEATS per archetype, random selection) for the
+    condition x LLM generation run. Consumes the module-level random state,
+    so call after random.seed(config.RANDOM_SEED) for reproducibility."""
+    by_archetype: Dict[str, List[Dict[str, Any]]] = {}
+    for inst in instances:
+        by_archetype.setdefault(inst["archetype_id"], []).append(inst)
+
+    selected = []
+    for group in by_archetype.values():
+        selected.extend(random.sample(group, n_per_archetype))
+    return selected
+
+
 def check_separation(archetypes: List[Dict[str, Any]]) -> List[str]:
     """Warn (but don't fail) when regularity_tau means for two archetypes sit
     closer than 2*TAU_SIGMA, since that pair's instances will overlap heavily."""
@@ -382,8 +402,8 @@ def main():
     parser = argparse.ArgumentParser(description="Sample synthetic persona instances from archetypes_v3.xlsx")
     parser.add_argument("--n", type=int, default=config.N_INSTANCES_TOTAL,
                          help=f"Total instances to generate (default: {config.N_INSTANCES_TOTAL})")
-    parser.add_argument("--out", type=str, default="data/outputs/archetype_instances.json",
-                         help="Output JSON path (default: data/outputs/archetype_instances.json)")
+    parser.add_argument("--out", type=str, default="data/outputs/instances/archetype_instances.csv",
+                         help="Output path (default: data/outputs/instances/archetype_instances.csv)")
     parser.add_argument("--archetypes", type=str, default="data/archetypes_v3.xlsx",
                          help="Path to archetypes Excel file (default: data/archetypes_v3.xlsx)")
     args = parser.parse_args()
@@ -417,6 +437,15 @@ def main():
     print(f"Run metadata -> {meta_path}")
     for aid, n in counts.items():
         print(f"  {aid}: n={n}")
+
+    selected = select_repeat_instances(instances, config.N_REPEATS)
+    selected_path = out_path.with_name(out_path.stem + "_selected" + out_path.suffix)
+    write_instances(selected, selected_path)
+    print(
+        f"\nSelected {len(selected)} instances "
+        f"({config.N_REPEATS} per archetype x {config.N_ARCHETYPES} archetypes) "
+        f"for condition x LLM generation -> {selected_path}"
+    )
 
     warnings = check_separation(archetypes)
     if warnings:
