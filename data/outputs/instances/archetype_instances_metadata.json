@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-08-08T14:34:48.509129+00:00",
+  "generated_at_utc": "2026-08-08T14:38:04.544249+00:00",
   "script": "build_archetype_config.py",
   "python_version": "3.13.2",
   "platform": "Windows-11-10.0.26200-SP0",
-  "git_commit": "DIRTY:49f0f4356a64cd125a9d226367451f5309e1c79f",
+  "git_commit": "DIRTY:9e12a3dc343d994a0b345279b96229af86de8460",
   "random_seed": 20260805,
   "n_instances_requested": 1000,
   "n_instances_generated": 1000,
   "archetypes_file": {
     "path": "data\\archetypes_v3.xlsx",
-    "sha256": "c16c6ebbc06442e5438769caf6d5e73fde1d44b66baac8e9095856989168e8e7"
+    "sha256": "802ec43e0175e55d508e8845d3b681bfcad7e04c9e0730f97c255e0b0dc5c721"
   },
   "config_file": {
     "path": "C:\\flw_pot\\src\\config.py",
