@@ -2,6 +2,10 @@ N_ARCHETYPES = 8
 N_CONDITIONS = 3
 N_REPEATS = 10
 
+# LLM model, fixed per project rule (CLAUDE.md 절대 규칙 6) — do not change
+# without explicit user approval, even "for better results".
+MODEL_NAME = "claude-haiku-4-5-20251001"
+
 # Instance generation (build_archetype_config.py)
 N_INSTANCES_TOTAL = 1000
 RANDOM_SEED = 20260805
