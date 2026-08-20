@@ -4,7 +4,8 @@ N_REPEATS = 10
 
 # LLM model, fixed per project rule (CLAUDE.md 절대 규칙 6) — do not change
 # without explicit user approval, even "for better results".
-MODEL_NAME = "claude-haiku-4-5-20251001"
+# 2026-08-17: Anthropic -> OpenAI로 전환 (사용자 확정, Anthropic 키 미보유).
+MODEL_NAME = "gpt-4o-mini"
 
 # Instance generation (build_archetype_config.py)
 N_INSTANCES_TOTAL = 1000

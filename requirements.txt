@@ -1,4 +1,4 @@
-anthropic
+openai
 openpyxl
 pandas
 python-dotenv

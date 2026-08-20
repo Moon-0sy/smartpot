@@ -33,6 +33,31 @@ archetype design never intended — e.g. occupation_type resampled away from
 A1's "day_present" to "commuter" while regularity_tau stays near A1's 0.9.
 This is accepted as-is; do not "fix" by correlating categorical resampling
 with tau without an explicit user decision on the rule (Rule 1).
+
+BIG FIVE VALUE GROUNDING (사용자 확정, 2026-08-XX). The archetype-level mu
+values for conscientiousness/openness/agreeableness/neuroticism_R all follow
+the same monotonic 1->5 gradient used elsewhere in the archetype table
+(A3 lowest -> A1/A5/A6 highest). That single gradient has two different
+justifications depending on the trait, and they should not be conflated:
+
+  - conscientiousness, agreeableness, neuroticism_R (stability): grounded in
+    the personality "maturity principle" (Roberts, Walton & Viechtbauer,
+    2006, Psychological Bulletin — meta-analysis of mean-level personality
+    change across the lifespan): conscientiousness and agreeableness rise
+    with age into midlife, neuroticism falls (i.e. neuroticism_R, its
+    reverse-scored stability version, rises). The archetype gradient tracks
+    AGE for these three, consistent with that literature.
+
+  - openness: general personality literature does NOT show a simple
+    monotonic age->openness increase (openness typically rises into early
+    adulthood then plateaus/declines — no clean lifespan trend past that).
+    Reusing the age gradient for openness is therefore reframed as a
+    DIFFERENT, domain-specific construct — "openness to horticultural
+    experimentation" — which tracks plant_knowledge / hands-on gardening
+    exposure rather than chronological age. Numerically the value is the
+    same as the age-based gradient only because, in this archetype set,
+    plant_knowledge and age happen to move together; the two constructs
+    are not claimed to be interchangeable in general.
 """
 
 import argparse
@@ -51,6 +76,11 @@ from openpyxl import load_workbook
 
 import config
 
+# conscientiousness/agreeableness track the age-based "maturity principle"
+# gradient; openness reuses the same numbers but represents a different,
+# domain-specific construct (openness to horticultural experimentation,
+# tracking plant_knowledge rather than age) — see module docstring
+# "BIG FIVE VALUE GROUNDING" for why these aren't interchangeable.
 ORDINAL_1_5_VARS = [
     "garden_level", "management_hours", "plant_knowledge",
     "conscientiousness", "openness", "agreeableness",
