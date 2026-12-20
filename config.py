@@ -69,3 +69,26 @@ SELF_REPORT_SIGMA = 0.2  # noise sd for non-conflict instances
 # fixed; housing_type is NOT subject to this — it is age-conditioned instead
 # (see AGE_HOUSING_DISTRIBUTION in build_archetype_config.py).
 CATEGORICAL_STAY_PROB = 0.7
+
+# Environment expansion for the persona -> plant recommendation dataset
+# (사용자 확정, 2026-08-24: 반려견 여부 2 x 광도 3 = 6, x 기존 인스턴스 1000개
+# = 6000). 광도 3단계는 새로 값을 정하지 않고 data/final_plant_database_02.csv의
+# lighttdemanddoCodeNm 표기를 그대로 재사용(사용자 확정, "식물 데이터 광도 기준").
+DOG_OWNER_VALUES = ["있음", "없음"]
+LIGHT_LEVELS = [
+    "낮은 광도(300~800 Lux)",
+    "중간 광도(800~1,500 Lux)",
+    "높은 광도(1,500~10,000 Lux)",
+]
+N_ENV_PER_INSTANCE = len(DOG_OWNER_VALUES) * len(LIGHT_LEVELS)  # 6
+
+# Train/val/test split for the persona -> plant preference dataset. Split at
+# the instance_id level (not row level) — each of the ~1000 base instances
+# has 6 duplicated environment rows, so a row-level random split would leak
+# the same person's other environments across train/val/test.
+TRAIN_RATIO = 0.7
+VAL_RATIO = 0.15
+TEST_RATIO = 0.15  # = 1 - TRAIN_RATIO - VAL_RATIO
+
+# Baseline ranking model (structured-variable input, score_* regression target)
+RF_N_ESTIMATORS = 300

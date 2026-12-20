@@ -2,3 +2,23 @@
 __pycache__/
 *.pyc
 desktop.ini
+
+# 공개 저장소 제외: 개인 서류, 미발표 논문, 작업 메모
+*.pdf
+*.docx
+성격 특성이랑 생활 습관.txt
+.claude/
+
+# 용량 초과(GitHub 100MB 제한)·중간 산출물·백업
+data/outputs/plant_preferences/persona_embeddings.csv
+data/outputs/plant_preferences/persona_plant_preferences.csv
+data/outputs/plant_preferences/persona_plant_preferences_v[23].csv
+*backup*
+*.bak.*
+
+# 공개 저장소 제외: 작업 메모, 외부 원본 데이터
+CLAUDE.md
+STOP.md
+SUMMARY.md
+data/final_plant_database_02.csv
+lastplant_tags_1211.csv

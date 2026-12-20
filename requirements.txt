@@ -1,5 +1,7 @@
 openai
 openpyxl
 pandas
+python-docx
 python-dotenv
 scikit-learn
+matplotlib

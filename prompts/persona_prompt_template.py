@@ -31,7 +31,7 @@ def build_prompt(archetype_data: dict, sensor_data: dict, condition: str) -> str
     # Block 2: Task instruction
     block2 = _build_block2()
 
-    # Block 3: Common rules (identical for A/B/C)
+    # Block 3: Common rules (A differs from B/C — no sensor-conflict rule)
     block3 = _build_block3(condition)
 
     return f"{block1}\n\n{block2}\n\n{block3}"
@@ -120,17 +120,24 @@ def _build_block2() -> str:
 
 def _build_block3(condition: str) -> str:
     """
-    Build Block 3: Common rules (identical for A/B/C).
+    Build Block 3: Common rules.
+
+    Rules 1-4 and the trailing rules are identical across conditions; the
+    self-report/sensor conflict rule is included only for B/C, since
+    condition A has no sensor data to conflict with (STOP.md item 1,
+    resolved 2026-08-23: block3 is allowed to differ from condition A,
+    prioritizing "no sensor wording in condition A" over strict
+    block3-identical-across-conditions).
 
     Rules:
     1. 데이터에 없는 정보 추가 금지
     2. 여러 변수를 종합·재구성 서술 허용
     3. 필수 항목: 이름, 생활배경, 원예성향, 관리습관, (센서 있을 때만) 실제 관찰된 패턴, 감당 가능한 난이도
     4. 1인칭 시점
-    5. 자기보고와 센서가 상충하면 센서 우선, 불일치는 배경 설명에 포함
-    6. 감정·선호 표현 포함
-    7. 가장 두드러지는 특성 1~2개 중심 서술, 모든 변수 나열 금지
-    8. 생성 후 규칙 재검토, 최종 결과만 출력
+    5. (B/C만) 자기보고와 센서가 상충하면 센서 우선, 불일치는 배경 설명에 포함
+    5/6. 감정·선호 표현 포함
+    6/7. 가장 두드러지는 특성 1~2개 중심 서술, 모든 변수 나열 금지
+    7/8. 생성 후 규칙 재검토, 최종 결과만 출력
     """
     rules = [
         "[규칙]",
@@ -146,13 +153,20 @@ def _build_block3(condition: str) -> str:
     if condition in ["B", "C"]:
         rules.append("   - 실제 관찰된 센서 패턴 (자신의 행동이 센서에서 어떻게 드러나는가)")
 
-    rules.extend([
-        "   - 감당 가능한 식물 난이도",
-        "4. 페르소나는 1인칭 시점으로 작성하라.",
-        "5. 자기보고와 센서 데이터가 상충할 때는 센서 데이터를 우선시하되, 그 불일치를 배경 설명에 포함하라.",
-        "6. 감정과 선호도를 자연스럽게 표현하라.",
-        "7. 가장 두드러지는 특성 1~2개를 중심으로 서술하고, 모든 변수를 나열하지 마라.",
-        "8. 페르소나 생성 후 이 규칙들을 재검토하고, 최종 결과만 출력하라.",
-    ])
+    rules.append("   - 감당 가능한 식물 난이도")
+    rules.append("4. 페르소나는 1인칭 시점으로 작성하라.")
+
+    n = 5
+    if condition in ["B", "C"]:
+        rules.append(
+            f"{n}. 자기보고와 센서 데이터가 상충할 때는 센서 데이터를 우선시하되, 그 불일치를 배경 설명에 포함하라."
+        )
+        n += 1
+
+    rules.append(f"{n}. 감정과 선호도를 자연스럽게 표현하라.")
+    n += 1
+    rules.append(f"{n}. 가장 두드러지는 특성 1~2개를 중심으로 서술하고, 모든 변수를 나열하지 마라.")
+    n += 1
+    rules.append(f"{n}. 페르소나 생성 후 이 규칙들을 재검토하고, 최종 결과만 출력하라.")
 
     return "\n".join(rules)
